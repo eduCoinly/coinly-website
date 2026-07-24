@@ -1,0 +1,106 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer on-green">
+  <div class="wrap grid">
+    <div class="brand">
+      <p class="wordmark">Coinly</p>
+      <p class="tag">Real money skills for teens: lessons, games, and a live market simulator.</p>
+      <div class="social">
+        <a href="https://www.instagram.com/getcoinly_/" target="_blank" rel="noopener">Instagram @getcoinly_</a>
+        <a href="mailto:educoinly@gmail.com">educoinly@gmail.com</a>
+      </div>
+    </div>
+
+    <nav aria-label="Product">
+      <p class="col-label">Product</p>
+      <a href="/features">Features</a>
+      <a href="https://apps.apple.com/us/app/coinly-financial-education/id6789435281">Download</a>
+    </nav>
+
+    <nav aria-label="Company">
+      <p class="col-label">Company</p>
+      <a href="/about">About</a>
+      <a href="/support">Support</a>
+    </nav>
+
+    <nav aria-label="Legal">
+      <p class="col-label">Legal</p>
+      <a href="/privacy">Privacy policy</a>
+    </nav>
+  </div>
+
+  <div class="wrap legal">
+    <p>© {year} Coinly. All rights reserved.</p>
+    <p>Built in Texas.</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--color-green-deep);
+    color: color-mix(in srgb, var(--color-cream) 78%, transparent);
+    padding-block: 4rem 2rem;
+    margin-top: 0;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid color-mix(in srgb, var(--color-cream) 14%, transparent);
+  }
+  .wordmark {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.6rem;
+    color: var(--color-cream);
+  }
+  .tag {
+    max-width: 26ch;
+    margin-top: 0.6rem;
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+  .social {
+    display: grid;
+    gap: 0.4rem;
+    margin-top: 1.1rem;
+  }
+  .social a {
+    color: var(--color-gold);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    width: fit-content;
+  }
+  .social a:hover { color: var(--color-cream); }
+  .col-label {
+    font-family: var(--font-caps);
+    letter-spacing: 0.2em;
+    font-size: 0.9rem;
+    color: var(--color-gold);
+    margin-bottom: 0.9rem;
+  }
+  nav { display: grid; gap: 0.55rem; align-content: start; }
+  nav a {
+    color: inherit;
+    text-decoration: none;
+    font-size: 0.95rem;
+    width: fit-content;
+  }
+  nav a:hover { color: var(--color-cream); }
+  .legal {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding-top: 1.5rem;
+    font-size: 0.85rem;
+    color: color-mix(in srgb, var(--color-cream) 55%, transparent);
+  }
+  @media (min-width: 700px) {
+    .grid { grid-template-columns: 2fr 1fr 1fr 1fr; }
+  }
+</style>

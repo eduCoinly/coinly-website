@@ -1,0 +1,310 @@
+---
+import Base from "../layouts/Base.astro";
+import PhoneFrame from "../components/PhoneFrame.astro";
+
+const appStoreUrl =
+  "https://apps.apple.com/us/app/coinly-financial-education/id6789435281";
+
+const extras = [
+  { title: "Streaks", body: "Keep a daily streak alive to turn learning money into a real habit." },
+  { title: "Brain Bucks", body: "Earn Coinly's in-app currency for progress and spend it across the app." },
+  { title: "Cross-device sync", body: "A free account keeps streaks, XP, and portfolios matched on every device." },
+  { title: "Daily quests", body: "Small daily goals that pay out XP and Brain Bucks for showing up." },
+  { title: "Age-based tracks", body: "Lessons grouped by level and tuned for ages 11 to 18." },
+  { title: "News, decoded", body: "Live market headlines rewritten so a first-timer can follow along." },
+];
+---
+
+<Base
+  title="Features | Coinly"
+  description="Every Coinly feature explained: guided lessons, money games, a budget planner, a live market explorer with news, and a daily habit loop that keeps teens coming back."
+>
+  <!-- ============ HERO ============ -->
+  <section class="band hero">
+    <div class="wrap">
+      <div class="ledger reveal"><span>Features</span></div>
+      <h1 class="reveal" style="--d: 60ms">Everything inside Coinly.</h1>
+      <p class="lede reveal" style="--d: 140ms">
+        Five tabs, one habit. Here is every part of the app, what it does, and
+        exactly how it looks on your phone.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ FEATURE ROWS ============ -->
+  <div class="wrap feats">
+    <!-- Home -->
+    <article class="feat reveal">
+      <div class="feat-copy">
+        <p class="eyebrow">Home</p>
+        <h2>Your daily money hub</h2>
+        <p class="body">
+          The Home tab is where every day starts. Today's Session serves up one
+          short lesson to keep your streak alive, the Daily Challenge gives you a
+          single question with one chance before it resets, and Daily Quests hand
+          out XP and Brain Bucks for small wins. Quick tiles jump you straight
+          into Learn, Games, Budget, or Explore.
+        </p>
+        <ul class="pts">
+          <li>A one-tap session to start your streak</li>
+          <li>A Daily Challenge that resets every day</li>
+          <li>Quests that reward XP and Brain Bucks</li>
+          <li>Shortcut tiles into every tab</li>
+        </ul>
+      </div>
+      <div class="feat-media"><div class="stage"><PhoneFrame src="/home.jpg" alt="The Coinly Home tab: today's session, daily challenge, quests, and quick tiles into every part of the app." /></div></div>
+    </article>
+
+    <!-- Learn -->
+    <article class="feat reveal">
+      <div class="feat-copy">
+        <p class="eyebrow">Learn</p>
+        <h2>Lessons that feel like a game</h2>
+        <p class="body">
+          Coinly's core is a guided path of 150+ five-minute lessons covering
+          budgeting, banking, credit, investing, taxes, and entrepreneurship.
+          Lessons are grouped into tracks like Little Savers and Budget Masters
+          and tuned for ages 11 to 18, so there is always a sensible next step.
+          Every lesson is hands-on and pays out XP, streaks, and Brain Bucks.
+        </p>
+        <ul class="pts">
+          <li>150+ bite-size, hands-on lessons</li>
+          <li>Tracks sorted by level and age</li>
+          <li>XP, streaks, and Brain Bucks on every win</li>
+          <li>A clear next lesson, always queued up</li>
+        </ul>
+      </div>
+      <div class="feat-media"><div class="stage"><PhoneFrame src="/learn.jpg" alt="The Coinly Learn tab: XP and streak stats, the next lesson, and tracks tuned for ages 11 to 18." /></div></div>
+    </article>
+
+    <!-- Games -->
+    <article class="feat reveal">
+      <div class="feat-copy">
+        <p class="eyebrow">Games</p>
+        <h2>Money games you replay on purpose</h2>
+        <p class="body">
+          Four arcade-style games turn real money decisions into something you
+          play for a high score. Run a business in Lemonade Empire, time the
+          market with live prices in the Stock Market Game, build a company in
+          Startup Story, or climb the market in Property Ladder. Each one comes
+          with a guided first run so you are never lost.
+        </p>
+        <ul class="pts">
+          <li>Lemonade Empire, run a business</li>
+          <li>Stock Market Game, time the market</li>
+          <li>Startup Story, build a company</li>
+          <li>Property Ladder, work the real-estate market</li>
+        </ul>
+      </div>
+      <div class="feat-media"><div class="stage"><PhoneFrame src="/game.PNG" alt="A Coinly game: Signal Studio, where you run a small business month by month and watch cash, runway, and revenue." /></div></div>
+    </article>
+
+    <!-- Budget -->
+    <article class="feat reveal">
+      <div class="feat-copy">
+        <p class="eyebrow">Budget</p>
+        <h2>A budget you'll actually keep</h2>
+        <p class="body">
+          The Budget tab is a full personal finance hub. Set your saving
+          priority, pay rhythm, and risk mode, then watch net worth, cash,
+          surplus, and save rate update as you plan. Tabs for Overview, Plan,
+          Cashflow, Invest, and Goals break the month down, and a financial
+          health score grades your saving, reserves, debt, and goals so you know
+          what to fix next.
+        </p>
+        <ul class="pts">
+          <li>Net worth, cash, surplus, and save rate</li>
+          <li>Plan, cashflow, invest, and goals views</li>
+          <li>A graded financial health score</li>
+          <li>Priority, pay rhythm, and risk mode</li>
+        </ul>
+      </div>
+      <div class="feat-media"><div class="stage"><PhoneFrame src="/budget.PNG" alt="The Coinly Budget tab: a personal finance hub with net worth, cash, save rate, and a financial health score." /></div></div>
+    </article>
+
+    <!-- Explore -->
+    <article class="feat reveal">
+      <div class="feat-copy">
+        <p class="eyebrow">Explore</p>
+        <h2>Explore the real market</h2>
+        <p class="body">
+          The Explore tab is a live window into the markets. Browse major
+          indexes, companies, crypto, housing, and rates with real prices, then
+          search any ticker for a full deep dive: current price, the day's move,
+          the data source, and related headlines in plain English. It is the same
+          market that powers the simulator, so what you read here is what you
+          practice with.
+        </p>
+        <ul class="pts">
+          <li>Live prices across every asset class</li>
+          <li>Search any ticker for a deep dive</li>
+          <li>Plain-English news headlines</li>
+          <li>The daily market mood at a glance</li>
+        </ul>
+      </div>
+      <div class="feat-media"><div class="stage"><PhoneFrame src="/explore.PNG" alt="The Coinly Explore tab: live index prices and market data across companies, crypto, housing, and sectors." /></div></div>
+    </article>
+  </div>
+
+  <!-- ============ COINLY AI ============ -->
+  <section class="band">
+    <div class="wrap">
+      <div class="ai-banner reveal">
+        <div>
+          <span class="soon">Coming soon</span>
+          <h2>Coinly AI, your money tutor</h2>
+          <p>
+            A personal AI money coach is on the way. It will answer your
+            questions, explain any lesson in plain words, and give feedback on
+            your trades and your budget, right inside the app.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ EXTRAS ============ -->
+  <section class="band on-green extras-band">
+    <div class="wrap">
+      <div class="ledger reveal"><span>And there is more</span></div>
+      <h2 class="section-title reveal">The details that keep it sticky.</h2>
+      <div class="extras">
+        {
+          extras.map((e, i) => (
+            <article class="xcard reveal" style={`--d: ${i * 70}ms`}>
+              <h3>{e.title}</h3>
+              <p>{e.body}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CTA ============ -->
+  <section class="closer">
+    <div class="wrap closer-inner">
+      <h2 class="reveal">See it all for yourself.</h2>
+      <p class="reveal" style="--d: 90ms">Free to use on the App Store. No real money, ever.</p>
+      <a class="btn btn-gold reveal" style="--d: 180ms" href={appStoreUrl}>Get Coinly free</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { padding-bottom: clamp(2rem, 5vw, 3rem); }
+  .hero .wrap { text-align: center; }
+  h1 { font-size: clamp(2.6rem, 6vw, 4rem); margin-top: 0.75rem; }
+  .lede { margin-top: 1rem; color: var(--color-ink-soft); font-size: 1.15rem; max-width: 42rem; margin-inline: auto; }
+
+  /* ---------- feature rows ---------- */
+  .feats {
+    display: grid;
+    gap: clamp(3.5rem, 8vw, 6rem);
+    padding-block: clamp(2rem, 5vw, 3.5rem) clamp(4rem, 9vw, 7rem);
+  }
+  .feat {
+    display: grid;
+    gap: 2.5rem;
+    align-items: center;
+  }
+  .eyebrow { margin-bottom: 0.6rem; }
+  .feat h2 { font-size: clamp(1.9rem, 3.6vw, 2.6rem); }
+  .body { margin-top: 1rem; color: var(--color-ink-soft); max-width: 34rem; }
+  .pts {
+    margin-top: 1.5rem;
+    display: grid;
+    gap: 0.7rem;
+    max-width: 34rem;
+  }
+  .pts li {
+    position: relative;
+    padding-left: 1.75rem;
+    font-weight: 500;
+    color: var(--color-ink);
+  }
+  .pts li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.55em;
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 999px;
+    background: var(--color-gold);
+  }
+
+  .stage {
+    display: grid;
+    place-items: center;
+    padding: clamp(1.5rem, 4vw, 2.75rem);
+    border-radius: 2rem;
+    background:
+      radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--color-green) 9%, transparent), transparent 70%),
+      var(--color-cream-deep);
+    border: 1px solid color-mix(in srgb, var(--color-green) 10%, transparent);
+  }
+
+  @media (min-width: 900px) {
+    .feat { grid-template-columns: 1fr 1fr; gap: 4rem; }
+    /* alternate: media on the left for every other row */
+    .feat:nth-child(even) .feat-copy { order: 2; }
+  }
+
+  /* ---------- Coinly AI banner ---------- */
+  .ai-banner {
+    background: var(--color-green);
+    color: var(--color-cream);
+    border-radius: 1.5rem;
+    padding: clamp(2rem, 5vw, 3.25rem);
+    border: 1px solid color-mix(in srgb, var(--color-gold) 40%, transparent);
+  }
+  .ai-banner .soon {
+    display: inline-block;
+    font-family: var(--font-caps);
+    letter-spacing: 0.16em;
+    font-size: 0.85rem;
+    color: var(--color-green-deep);
+    background: var(--color-gold);
+    border-radius: 999px;
+    padding: 0.25rem 0.8rem;
+  }
+  .ai-banner h2 { color: var(--color-cream); font-size: clamp(1.8rem, 3.6vw, 2.6rem); margin-top: 1rem; }
+  .ai-banner p { margin-top: 0.9rem; max-width: 44rem; color: color-mix(in srgb, var(--color-cream) 82%, transparent); }
+
+  /* ---------- extras ---------- */
+  .extras-band { background: var(--color-green-deep); }
+  .section-title {
+    font-size: clamp(1.9rem, 4vw, 2.7rem);
+    color: var(--color-cream);
+    max-width: 22ch;
+    margin-inline: auto;
+    text-align: center;
+  }
+  .extras {
+    display: grid;
+    gap: 1.1rem;
+    margin-top: 2.5rem;
+    grid-template-columns: 1fr;
+  }
+  .xcard {
+    background: color-mix(in srgb, var(--color-cream) 7%, transparent);
+    border: 1px solid color-mix(in srgb, var(--color-cream) 14%, transparent);
+    border-radius: 1.1rem;
+    padding: 1.5rem;
+  }
+  .xcard h3 { color: var(--color-gold); font-family: var(--font-sans); font-weight: 700; font-size: 1.1rem; }
+  .xcard p { margin-top: 0.5rem; font-size: 0.96rem; color: color-mix(in srgb, var(--color-cream) 78%, transparent); }
+  @media (min-width: 640px) { .extras { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 960px) { .extras { grid-template-columns: repeat(3, 1fr); } }
+
+  /* ---------- closer ---------- */
+  .closer {
+    background: var(--color-cream-deep);
+    border-top: 1px solid color-mix(in srgb, var(--color-green) 12%, transparent);
+    padding-block: clamp(4rem, 9vw, 6.5rem);
+    text-align: center;
+  }
+  .closer h2 { font-size: clamp(2.2rem, 5vw, 3.4rem); }
+  .closer p { margin-block: 1rem 2rem; color: var(--color-ink-soft); }
+</style>

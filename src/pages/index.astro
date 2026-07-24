@@ -1,0 +1,580 @@
+---
+import Base from "../layouts/Base.astro";
+import PhoneFrame from "../components/PhoneFrame.astro";
+
+const appStoreUrl =
+  "https://apps.apple.com/us/app/coinly-financial-education/id6789435281";
+
+// The showcase carousel: one card per corner of the app. `short` shows at
+// rest; `long` fades in when a card is hovered.
+const showcase = [
+  {
+    icon: "path",
+    title: "Lessons",
+    short: "150+ bite-size lessons on real money.",
+    long: "150+ five-minute lessons take you from your first paycheck to credit and investing, each one hands-on and rewarded with XP, streaks, and Brain Bucks.",
+  },
+  {
+    icon: "game",
+    title: "Games",
+    short: "Four money games you replay on purpose.",
+    long: "Play the Stock Market Game, Lemonade Stand, Startup Story, and Property Ladder. Each turns a real money decision into a score worth beating.",
+  },
+  {
+    icon: "chart",
+    title: "Explore the markets",
+    short: "Live prices for stocks, ETFs, and crypto.",
+    long: "Track indexes, companies, crypto, and rates with live prices, then search any ticker for an instant deep dive and the day's market mood.",
+  },
+  {
+    icon: "wallet",
+    title: "Budget",
+    short: "Plan a month you can actually stick to.",
+    long: "Map out each month's spending, split money across categories, and see exactly where it goes before it quietly disappears.",
+  },
+  {
+    icon: "news",
+    title: "News headlines",
+    short: "The headlines that move markets, decoded.",
+    long: "Fresh finance headlines land in the app, written plainly so a beginner can follow why the market moved today.",
+  },
+  {
+    icon: "streak",
+    title: "Progress",
+    short: "Streaks, XP, and Brain Bucks in sync.",
+    long: "Keep your streak alive, stack Brain Bucks, and fill your daily goal. A free account syncs it all across your devices.",
+  },
+  {
+    icon: "ai",
+    title: "Coinly AI",
+    badge: "Coming soon",
+    short: "Your personal money tutor, on the way.",
+    long: "An AI money coach that answers your questions, explains any lesson, and gives feedback on your trades. Coming soon.",
+  },
+];
+
+const topics = [
+  {
+    title: "Budgeting",
+    body: "Build a budget, track spending, and give every dollar a job before it disappears.",
+  },
+  {
+    title: "Saving & banking",
+    body: "Emergency funds, interest, and how checking and savings accounts actually work.",
+  },
+  {
+    title: "Credit & debt",
+    body: "Credit scores, cards, loans, and how to stay out of the debt traps that catch people.",
+  },
+  {
+    title: "Investing",
+    body: "Stocks, ETFs, risk, diversification, and the real power of compound growth.",
+  },
+  {
+    title: "Taxes & income",
+    body: "Paychecks, deductions, and what actually lands in your account on payday.",
+  },
+  {
+    title: "Entrepreneurship",
+    body: "Pricing, profit, and what it takes to run a business that makes money.",
+  },
+];
+---
+
+<Base
+  title="Coinly | Financial Literacy App for Teens"
+  description="Coinly teaches teens real money skills through gamified lessons, arcade-style money games, and a stock market simulator with live prices. Free on the App Store."
+>
+  <Fragment slot="head">
+    <script
+      is:inline
+      type="application/ld+json"
+      set:html={JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "MobileApplication",
+        name: "Coinly",
+        operatingSystem: "iOS",
+        applicationCategory: "EducationApplication",
+        description:
+          "Financial literacy app for teens: gamified lessons, money games, and a live-price stock market simulator.",
+        offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+      })}
+    />
+  </Fragment>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero band">
+    <!-- signature: a gold market line that draws itself across the hero -->
+    <svg class="sparkline" viewBox="0 0 1200 340" fill="none" preserveAspectRatio="none" aria-hidden="true">
+      <path
+        class="sline"
+        pathLength="1"
+        d="M0 300 C 120 292, 170 236, 260 250 S 420 168, 520 186 S 700 96, 810 116 S 1050 30, 1200 44"
+        stroke="#c9973a"
+        stroke-width="2.5"
+        stroke-linecap="round"
+      ></path>
+      <circle class="scoin" cx="1200" cy="44" r="6" fill="#c9973a"></circle>
+    </svg>
+
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow reveal">Financial literacy, gamified</p>
+        <h1 class="reveal" style="--d: 90ms">Learn money.<br />Build wealth.</h1>
+        <p class="lede reveal" style="--d: 180ms">
+          Coinly turns real financial skills like saving, budgeting, and
+          investing into streaks, games, and a live market simulator you'll
+          actually keep opening.
+        </p>
+        <div class="hero-ctas reveal" style="--d: 270ms">
+          <a class="btn btn-gold" href={appStoreUrl}>Get Coinly free</a>
+          <a class="btn btn-ghost" href="/features">See what's inside</a>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal" style="--d: 250ms">
+        <PhoneFrame
+          src="/home.jpg"
+          alt="The Coinly app home screen showing today's session, a daily goal, streaks, and quick tiles into every tab."
+          float
+          tilt
+          eager
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STATS BAND ============ -->
+  <!-- TODO(anu): verify these numbers against the shipped app before deploying. -->
+  <section class="stats on-green">
+    <div class="wrap stats-grid">
+      <div class="stat reveal">
+        <p class="num">150+</p>
+        <p class="lbl">bite-size lessons</p>
+      </div>
+      <div class="stat reveal" style="--d: 100ms">
+        <p class="num">Live</p>
+        <p class="lbl">real market prices</p>
+      </div>
+      <div class="stat reveal" style="--d: 200ms">
+        <p class="num">$0</p>
+        <p class="lbl">free to use, no real money</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SHOWCASE CAROUSEL ============ -->
+  <section class="band" id="features">
+    <div class="wrap">
+      <div class="ledger reveal"><span>What's inside</span></div>
+      <h2 class="section-title reveal">One app, every money skill.</h2>
+      <p class="carousel-hint reveal" style="--d: 90ms">
+        Hover any card to slow the reel and read the full story.
+      </p>
+    </div>
+
+    <!-- Auto-scrolling reel. The list is rendered twice for a seamless loop;
+         the second copy is hidden from assistive tech. -->
+    <div class="carousel reveal" style="--d: 140ms">
+      <div class="carousel-track">
+        {
+          [...showcase, ...showcase].map((f, i) => (
+            <article class="show-card" aria-hidden={i >= showcase.length}>
+              {f.badge && <span class="soon">{f.badge}</span>}
+              <div class="show-icon">
+                {f.icon === "path" && (
+                  <svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#1b3a2d" stroke-width="1.8" stroke-linecap="round">
+                    <circle cx="6" cy="5" r="2.6" fill="#4a9b6f" stroke="none" />
+                    <path d="M8.5 5.8c5 2.2 4 6.5-1 8.2s-6 6 0 8" />
+                    <circle cx="20" cy="21" r="2.6" fill="#c9973a" stroke="none" />
+                  </svg>
+                )}
+                {f.icon === "game" && (
+                  <svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#1b3a2d" stroke-width="1.8" stroke-linecap="round">
+                    <rect x="2.5" y="7.5" width="21" height="12" rx="6" />
+                    <path d="M8 11.5v4M6 13.5h4" />
+                    <circle cx="17.5" cy="12.5" r="1.2" fill="#c9973a" stroke="none" />
+                    <circle cx="20" cy="15" r="1.2" fill="#4a9b6f" stroke="none" />
+                  </svg>
+                )}
+                {f.icon === "chart" && (
+                  <svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#1b3a2d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 23V3" />
+                    <path d="M3 23h20" />
+                    <path d="M6.5 17.5 12 11l4 3.5L23 6" stroke="#c9973a" />
+                  </svg>
+                )}
+                {f.icon === "wallet" && (
+                  <svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#1b3a2d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="6" width="20" height="15" rx="3" />
+                    <path d="M3 10h20" />
+                    <circle cx="18.5" cy="15.5" r="1.4" fill="#c9973a" stroke="none" />
+                  </svg>
+                )}
+                {f.icon === "news" && (
+                  <svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#1b3a2d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 4h14v18H5a1 1 0 0 1-1-1V4z" />
+                    <path d="M18 8h4v12a2 2 0 0 1-2 2" />
+                    <path d="M7 9h8M7 13h8M7 17h5" stroke="#c9973a" />
+                  </svg>
+                )}
+                {f.icon === "streak" && (
+                  <svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#1b3a2d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M13 2c1.8 4.6 6.5 6 6.5 11a6.5 6.5 0 0 1-13 0c0-2.4 1.2-3.9 2.4-5.4C10.6 5.7 12 4 13 2z" />
+                    <path d="M13 22a3 3 0 0 1-3-3c0-1.6 1.5-2.6 3-4.5 1.5 1.9 3 2.9 3 4.5a3 3 0 0 1-3 3z" fill="#c9973a" stroke="none" />
+                  </svg>
+                )}
+                {f.icon === "ai" && (
+                  <svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#1b3a2d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M13 3l1.8 4.7L19.5 9.5 14.8 11.3 13 16l-1.8-4.7L6.5 9.5l4.7-1.8L13 3z" fill="#c9973a" stroke="none" />
+                    <path d="M20 16l.7 1.9 1.9.7-1.9.7-.7 1.9-.7-1.9-1.9-.7 1.9-.7.7-1.9z" fill="#4a9b6f" stroke="none" />
+                  </svg>
+                )}
+              </div>
+              <h3>{f.title}</h3>
+              <div class="show-text">
+                <p class="short">{f.short}</p>
+                <p class="long">{f.long}</p>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MARKET BAND ============ -->
+  <section class="market on-green band">
+    <div class="wrap market-grid">
+      <div class="market-copy">
+        <div class="ledger reveal"><span>The simulator</span></div>
+        <h2 class="reveal">Practice on the real market.</h2>
+        <p class="reveal" style="--d: 90ms">
+          Coinly's simulator runs on live stock prices. Build a paper portfolio,
+          ride real ups and downs, and learn how markets actually move, all well
+          before a single real dollar is on the line.
+        </p>
+        <a class="btn btn-ghost reveal" style="--d: 180ms" href="/features">
+          Explore features
+        </a>
+      </div>
+
+      <img
+        class="market-img reveal"
+        style="--d: 140ms"
+        src="/satocks.jpg"
+        alt="Coinly's live markets screen showing major index ETFs with real-time prices and a ticker lookup."
+      />
+    </div>
+  </section>
+
+  <!-- ============ CURRICULUM ============ -->
+  <section class="band" id="topics">
+    <div class="wrap">
+      <div class="ledger reveal"><span>What you'll learn</span></div>
+      <h2 class="section-title reveal">From your first paycheck to your first portfolio.</h2>
+      <p class="topics-lede reveal" style="--d: 90ms">
+        150+ lessons across the money skills school skips, each one five minutes
+        and built to stick.
+      </p>
+
+      <div class="topics">
+        {
+          topics.map((t, i) => (
+            <article class="card topic reveal" style={`--d: ${i * 70}ms`}>
+              <span class="topic-dot" aria-hidden="true" />
+              <h3>{t.title}</h3>
+              <p>{t.body}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+</Base>
+
+<style>
+  /* ---------- hero ---------- */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    padding-top: clamp(3rem, 7vw, 5.5rem);
+  }
+  .sparkline {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    width: 100%;
+    height: min(46%, 340px);
+    opacity: 0.5;
+    pointer-events: none;
+  }
+  .sline {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: draw 1.7s cubic-bezier(0.5, 0, 0.2, 1) 0.35s forwards;
+  }
+  .scoin {
+    opacity: 0;
+    animation: appear 0.5s ease 1.9s forwards;
+  }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @keyframes appear { to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) {
+    .sline { stroke-dashoffset: 0; animation: none; }
+    .scoin { opacity: 1; animation: none; }
+  }
+
+  .hero-grid {
+    position: relative;
+    display: grid;
+    gap: 3.5rem;
+    align-items: center;
+  }
+  h1 {
+    font-size: clamp(2.9rem, 7vw, 4.9rem);
+    margin-top: 1rem;
+  }
+  .lede {
+    max-width: 33rem;
+    margin-top: 1.4rem;
+    font-size: 1.15rem;
+    color: var(--color-ink-soft);
+  }
+  .hero-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+    margin-top: 2.1rem;
+  }
+  .hero-visual { position: relative; }
+
+  @media (min-width: 880px) {
+    .hero-grid { grid-template-columns: 1.15fr 0.85fr; }
+  }
+
+  /* ---------- stats band ---------- */
+  .stats {
+    background: var(--color-green);
+    color: var(--color-cream);
+  }
+  .stats-grid {
+    display: grid;
+    gap: 2rem;
+    padding-block: 2.6rem;
+    text-align: center;
+  }
+  .num {
+    font-family: var(--font-caps);
+    font-size: clamp(2.4rem, 5vw, 3.4rem);
+    line-height: 1;
+    color: var(--color-gold);
+  }
+  .lbl {
+    margin-top: 0.35rem;
+    font-size: 0.95rem;
+    color: color-mix(in srgb, var(--color-cream) 80%, transparent);
+  }
+  @media (min-width: 700px) {
+    .stats-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  /* ---------- section titles (centered) ---------- */
+  .section-title {
+    font-size: clamp(2rem, 4.4vw, 3rem);
+    max-width: 22ch;
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  /* ---------- showcase carousel ---------- */
+  .carousel-hint {
+    text-align: center;
+    margin-top: 0.9rem;
+    color: var(--color-ink-soft);
+    font-size: 0.98rem;
+  }
+  .carousel {
+    position: relative;
+    margin-top: 2.5rem;
+    /* clip the reel horizontally, but let a hovered card grow past it vertically */
+    overflow-x: clip;
+    overflow-y: visible;
+    padding-block: 16px 44px;
+  }
+  /* soft edge fades as overlays, so they never clip a card that expands */
+  .carousel::before,
+  .carousel::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 7%;
+    z-index: 4;
+    pointer-events: none;
+  }
+  .carousel::before { left: 0; background: linear-gradient(90deg, var(--color-cream), transparent); }
+  .carousel::after { right: 0; background: linear-gradient(270deg, var(--color-cream), transparent); }
+
+  .carousel-track {
+    display: flex;
+    width: max-content;
+    align-items: flex-start;
+    /* fixed to the resting card height so expanding a card shifts nothing below */
+    height: 190px;
+    animation: marquee 48s linear infinite;
+  }
+  .carousel:hover .carousel-track { animation-play-state: paused; }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  .show-card {
+    position: relative;
+    flex: 0 0 auto;
+    width: 268px;
+    margin-right: 1.5rem;
+    background: #fffdf8;
+    border: 1px solid color-mix(in srgb, var(--color-green) 12%, transparent);
+    border-radius: 1.25rem;
+    padding: 1.5rem;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  }
+  .show-card:hover {
+    transform: scale(1.03);
+    transform-origin: top center;   /* grow downward, never over the heading above */
+    z-index: 5;                     /* sit above the edge fades */
+    border-color: color-mix(in srgb, var(--color-gold) 60%, transparent);
+    box-shadow: 0 26px 50px -22px rgb(27 58 45 / 42%);
+  }
+  .show-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    background: color-mix(in srgb, var(--color-green) 8%, transparent);
+    margin-bottom: 1rem;
+  }
+  .show-card h3 {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 1.15rem;
+    color: var(--color-green);
+  }
+  /* short copy shows at rest (cards stay compact); long copy expands in on hover */
+  .show-text { margin-top: 0.5rem; }
+  .show-text .short,
+  .show-text .long {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: var(--color-ink-soft);
+    overflow: hidden;
+  }
+  .show-text .short {
+    min-height: 2.85em;
+    max-height: 4em;
+    transition: max-height 0.3s ease, min-height 0.3s ease, opacity 0.25s ease;
+  }
+  .show-text .long {
+    max-height: 0;
+    opacity: 0;
+    transition: max-height 0.4s ease, opacity 0.3s ease;
+  }
+  .show-card:hover .show-text .short { max-height: 0; min-height: 0; opacity: 0; }
+  .show-card:hover .show-text .long { max-height: 11em; opacity: 1; }
+
+  .soon {
+    position: absolute;
+    top: 1.1rem;
+    right: 1.1rem;
+    font-family: var(--font-caps);
+    letter-spacing: 0.12em;
+    font-size: 0.72rem;
+    color: var(--color-gold);
+    background: color-mix(in srgb, var(--color-gold) 14%, transparent);
+    border-radius: 999px;
+    padding: 0.22rem 0.6rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .carousel { overflow-x: auto; }
+    .carousel-track { animation: none; }
+  }
+
+  /* ---------- market band ---------- */
+  .market {
+    background: var(--color-green);
+    color: color-mix(in srgb, var(--color-cream) 88%, transparent);
+  }
+  .market h2 {
+    color: var(--color-cream);
+    font-size: clamp(2rem, 4.4vw, 3rem);
+  }
+  .market-copy p {
+    max-width: 34rem;
+    margin-block: 1.2rem 1.8rem;
+  }
+  .market-grid {
+    display: grid;
+    gap: 3rem;
+    align-items: center;
+  }
+  @media (min-width: 880px) {
+    .market-grid { grid-template-columns: 1.1fr 0.9fr; }
+  }
+
+  .market-img {
+    max-width: 26rem;
+    width: 100%;
+    justify-self: center;
+    border-radius: 1.25rem;
+    border: 1px solid color-mix(in srgb, var(--color-cream) 16%, transparent);
+    box-shadow: 0 26px 55px -26px rgb(0 0 0 / 55%);
+    rotate: 1.5deg;
+    transition: rotate 0.3s ease, transform 0.3s ease;
+  }
+  .market-img:hover { rotate: 0deg; transform: translateY(-4px); }
+
+  /* ---------- curriculum topics ---------- */
+  .topics-lede {
+    text-align: center;
+    max-width: 40rem;
+    margin: 0.9rem auto 0;
+    color: var(--color-ink-soft);
+    font-size: 1.02rem;
+  }
+  .topics {
+    display: grid;
+    gap: 1.25rem;
+    margin-top: 2.75rem;
+    grid-template-columns: 1fr;
+  }
+  .topic-dot {
+    display: block;
+    width: 2.25rem;
+    height: 0.4rem;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--color-gold), var(--color-gold-soft));
+  }
+  .topic h3 {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 1.18rem;
+    color: var(--color-green);
+    margin-top: 1rem;
+  }
+  .topic p {
+    margin-top: 0.55rem;
+    font-size: 0.98rem;
+    color: var(--color-ink-soft);
+  }
+  @media (min-width: 640px) {
+    .topics { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (min-width: 960px) {
+    .topics { grid-template-columns: repeat(3, 1fr); }
+  }
+</style>

@@ -1,0 +1,152 @@
+---
+const links = [
+  { href: "/features", label: "Features" },
+  { href: "/about", label: "About" },
+  { href: "/support", label: "Support" },
+];
+// TODO(anu): swap in the real App Store URL once the listing is live.
+const appStoreUrl =
+  "https://apps.apple.com/us/app/coinly-financial-education/id6789435281";
+---
+
+<header data-header class="site-header">
+  <div class="wrap inner">
+    <a href="/" class="wordmark" aria-label="Coinly home">
+      <svg width="22" height="22" viewBox="0 0 64 64" aria-hidden="true">
+        <circle cx="32" cy="32" r="28" fill="#c9973a"></circle>
+        <circle cx="32" cy="32" r="28" fill="none" stroke="#1b3a2d" stroke-width="5"></circle>
+        <circle cx="32" cy="32" r="17" fill="none" stroke="#1b3a2d" stroke-width="3.5"></circle>
+      </svg>
+      Coinly
+    </a>
+
+    <nav class="desktop-nav" aria-label="Primary">
+      {links.map((l) => <a href={l.href}>{l.label}</a>)}
+    </nav>
+
+    <div class="actions">
+      <a class="btn btn-gold cta" href={appStoreUrl}>Get the app</a>
+      <button
+        data-menu-btn
+        class="menu-btn"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label="Open menu"
+      >
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-menu" data-menu class="mobile-menu">
+    <nav aria-label="Mobile">
+      {links.map((l) => <a href={l.href}>{l.label}</a>)}
+      <a href={appStoreUrl}>Get the app</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: transparent;
+    transition: background-color 0.25s ease, box-shadow 0.25s ease;
+  }
+  .site-header:global(.scrolled) {
+    background: color-mix(in srgb, var(--color-cream) 88%, transparent);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 1px 0 color-mix(in srgb, var(--color-green) 14%, transparent);
+  }
+  .inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding-block: 0.9rem;
+  }
+  .wordmark {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.45rem;
+    color: var(--color-green);
+    text-decoration: none;
+    letter-spacing: -0.01em;
+  }
+  .desktop-nav {
+    display: none;
+    gap: 2rem;
+  }
+  .desktop-nav a {
+    text-decoration: none;
+    color: var(--color-ink-soft);
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: color 0.15s ease;
+  }
+  .desktop-nav a:hover { color: var(--color-green); }
+  .actions { display: flex; align-items: center; gap: 0.9rem; }
+  .cta { padding: 0.65rem 1.25rem; }
+
+  .menu-btn {
+    position: relative;
+    z-index: 60;
+    display: grid;
+    gap: 5px;
+    padding: 0.6rem 0.4rem;
+    background: none;
+    border: 0;
+    cursor: pointer;
+  }
+  .menu-btn span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: var(--color-green);
+    transition: transform 0.2s ease, background-color 0.2s ease;
+  }
+  .menu-btn:global(.open) span { background: var(--color-cream); }
+  .menu-btn:global(.open) span:first-child { transform: translateY(3.5px) rotate(45deg); }
+  .menu-btn:global(.open) span:last-child { transform: translateY(-3.5px) rotate(-45deg); }
+
+  .mobile-menu {
+    position: fixed;
+    inset: 0;
+    background: var(--color-green-deep);
+    display: grid;
+    place-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+    z-index: -1;
+  }
+  .mobile-menu:global(.open) {
+    opacity: 1;
+    pointer-events: auto;
+    z-index: 50;
+  }
+  .mobile-menu nav {
+    display: grid;
+    gap: 1.6rem;
+    text-align: center;
+  }
+  .mobile-menu a {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    color: var(--color-cream);
+    text-decoration: none;
+  }
+  .mobile-menu a:last-child { color: var(--color-gold); }
+
+  @media (min-width: 800px) {
+    .desktop-nav { display: flex; }
+    .menu-btn { display: none; }
+  }
+  @media (max-width: 480px) {
+    .cta { display: none; }
+  }
+</style>

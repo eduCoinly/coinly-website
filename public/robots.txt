@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# TODO(anu): update to the real domain once it's connected.
+Sitemap: https://coinly-site.vercel.app/sitemap-index.xml

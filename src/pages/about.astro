@@ -1,0 +1,37 @@
+---
+import Base from "../layouts/Base.astro";
+---
+
+<Base
+  title="About | Coinly"
+  description="Why Coinly exists: a financial literacy app built by students who wished school actually taught money."
+>
+  <section class="band">
+    <div class="wrap narrow">
+      <div class="ledger reveal"><span>About</span></div>
+      <h1 class="reveal">School skips money.<br />We didn't.</h1>
+      <div class="prose reveal" style="--d: 120ms">
+        <p>
+          Most people graduate knowing the quadratic formula and not knowing
+          what a credit score is. Coinly started as our answer to that gap: a
+          financial literacy app built by students, for the people about to
+          need these skills most.
+        </p>
+        <p>
+          We took the mechanics that make games hard to put down (streaks,
+          XP, levels, leaderboard energy) and pointed them at saving,
+          budgeting, credit, and investing. Add a stock simulator running on
+          live market prices, and practice stops being hypothetical.
+        </p>
+        <!-- TODO(anu): personalize this page: team, origin story, photos.
+             Planned as its own increment. -->
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .narrow { max-width: 46rem; }
+  h1 { font-size: clamp(2.6rem, 6vw, 4rem); margin-top: 0.75rem; }
+  .prose { margin-top: 2rem; display: grid; gap: 1.25rem; font-size: 1.1rem; color: var(--color-ink-soft); }
+</style>

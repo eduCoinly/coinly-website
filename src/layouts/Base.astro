@@ -1,0 +1,127 @@
+---
+import { ClientRouter } from "astro:transitions";
+import Nav from "../components/Nav.astro";
+import Footer from "../components/Footer.astro";
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description: string;
+  /** set false on utility pages (404) to keep them out of Google */
+  index?: boolean;
+  /** standalone pages with no nav/footer (e.g. the email-confirmation page) */
+  bare?: boolean;
+}
+
+const { title, description, index = true, bare = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {!index && <meta name="robots" content="noindex" />}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#1b3a2d" />
+
+    <!-- Open Graph / social -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Coinly" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
+
+    <slot name="head" />
+    <ClientRouter />
+  </head>
+  <body>
+    {
+      !bare && (
+        <a
+          href="#main"
+          class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:m-3 focus:rounded-md focus:bg-gold focus:px-4 focus:py-2 focus:text-green-deep"
+        >
+          Skip to content
+        </a>
+      )
+    }
+
+    {!bare && <Nav />}
+
+    <main id="main">
+      <slot />
+    </main>
+
+    {!bare && <Footer />}
+
+    <script>
+      /* Runs on first load AND after every client-side page transition. */
+      function setup() {
+        // --- sticky nav state ---
+        const header = document.querySelector("[data-header]");
+        const onScroll = () =>
+          header?.classList.toggle("scrolled", window.scrollY > 8);
+        onScroll();
+        if (!(window as any).__coinlyScroll) {
+          (window as any).__coinlyScroll = true;
+          addEventListener(
+            "scroll",
+            () =>
+              document
+                .querySelector("[data-header]")
+                ?.classList.toggle("scrolled", window.scrollY > 8),
+            { passive: true },
+          );
+        }
+
+        // --- mobile menu ---
+        const btn = document.querySelector<HTMLButtonElement>("[data-menu-btn]");
+        const menu = document.querySelector<HTMLElement>("[data-menu]");
+        if (btn && menu && !btn.dataset.bound) {
+          btn.dataset.bound = "1";
+          const close = () => {
+            menu.classList.remove("open");
+            btn.classList.remove("open");
+            btn.setAttribute("aria-expanded", "false");
+            document.documentElement.style.overflow = "";
+          };
+          btn.addEventListener("click", () => {
+            const open = menu.classList.toggle("open");
+            btn.classList.toggle("open", open);
+            btn.setAttribute("aria-expanded", String(open));
+            document.documentElement.style.overflow = open ? "hidden" : "";
+          });
+          menu.querySelectorAll("a").forEach((a) => a.addEventListener("click", close));
+          addEventListener("keydown", (e) => e.key === "Escape" && close());
+        }
+
+        // --- scroll reveals ---
+        const els = document.querySelectorAll<HTMLElement>(".reveal:not(.in)");
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          els.forEach((el) => el.classList.add("in"));
+        } else {
+          const io = new IntersectionObserver(
+            (entries) => {
+              for (const e of entries) {
+                if (e.isIntersecting) {
+                  e.target.classList.add("in");
+                  io.unobserve(e.target);
+                }
+              }
+            },
+            { threshold: 0.12, rootMargin: "0px 0px -8% 0px" },
+          );
+          els.forEach((el) => io.observe(el));
+        }
+      }
+
+      document.addEventListener("astro:page-load", setup);
+    </script>
+  </body>
+</html>

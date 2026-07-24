@@ -1,0 +1,180 @@
+---
+import Base from "../layouts/Base.astro";
+
+const supportEmail = "educoinly@gmail.com";
+const instagramHandle = "getcoinly_";
+const instagramUrl = `https://www.instagram.com/${instagramHandle}/`;
+
+const faqs = [
+  {
+    q: "Is Coinly free?",
+    a: "Yes, Coinly is free to download and use on the App Store.",
+  },
+  {
+    q: "Does the simulator use real money?",
+    a: "No. The market simulator uses live, real stock prices, but every trade is made with in-app paper money. Nothing is ever bought or sold for real.",
+  },
+  {
+    q: "Who is Coinly for?",
+    a: "Coinly is designed for teens and young adults learning money skills for the first time, but anyone can use it.",
+  },
+  {
+    q: "How do accounts and sync work?",
+    a: "Create a free account in the app and your lessons, streaks, Brain Bucks, and portfolio sync automatically across devices.",
+  },
+];
+---
+
+<Base
+  title="Support | Coinly"
+  description="Get help with Coinly: frequently asked questions and how to contact the team."
+>
+  <section class="band">
+    <div class="wrap narrow">
+      <div class="ledger reveal"><span>Support</span></div>
+      <h1 class="reveal">How can we help?</h1>
+      <p class="lede reveal" style="--d: 90ms">
+        Questions, bugs, or ideas? Email us at
+        <a href={`mailto:${supportEmail}`}>{supportEmail}</a> or find us on
+        Instagram at <a href={instagramUrl} target="_blank" rel="noopener">@{instagramHandle}</a>.
+      </p>
+
+      <div class="faqs">
+        {
+          faqs.map((f, i) => (
+            <details class="faq reveal" style={`--d: ${i * 70}ms`}>
+              <summary>{f.q}</summary>
+              <div class="faq-body"><p>{f.a}</p></div>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <script>
+    function setupFaqs() {
+      const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      document.querySelectorAll<HTMLDetailsElement>("details.faq").forEach((d) => {
+        if (d.dataset.bound) return;
+        d.dataset.bound = "1";
+        const summary = d.querySelector("summary");
+        const body = d.querySelector<HTMLElement>(".faq-body");
+        if (!summary || !body) return;
+
+        summary.addEventListener("click", (e) => {
+          e.preventDefault();
+          if (reduce) {
+            d.open = !d.open;
+            d.classList.toggle("is-open", d.open);
+            return;
+          }
+          if (d.open) {
+            // collapse
+            d.classList.remove("is-open");
+            body.style.height = body.scrollHeight + "px";
+            body.getBoundingClientRect(); // force reflow
+            requestAnimationFrame(() => {
+              body.style.height = "0px";
+              body.style.opacity = "0";
+            });
+            body.addEventListener(
+              "transitionend",
+              function end(ev) {
+                if (ev.propertyName !== "height") return;
+                d.open = false;
+                body.style.height = "";
+                body.style.opacity = "";
+                body.removeEventListener("transitionend", end);
+              },
+            );
+          } else {
+            // expand
+            d.open = true;
+            d.classList.add("is-open");
+            const target = body.scrollHeight;
+            body.style.height = "0px";
+            body.style.opacity = "0";
+            body.getBoundingClientRect(); // force reflow
+            requestAnimationFrame(() => {
+              body.style.height = target + "px";
+              body.style.opacity = "1";
+            });
+            body.addEventListener(
+              "transitionend",
+              function end(ev) {
+                if (ev.propertyName !== "height") return;
+                body.style.height = "auto";
+                body.removeEventListener("transitionend", end);
+              },
+            );
+          }
+        });
+      });
+    }
+
+    document.addEventListener("astro:page-load", setupFaqs);
+  </script>
+</Base>
+
+<style>
+  .narrow { max-width: 46rem; }
+  h1 { font-size: clamp(2.6rem, 6vw, 4rem); margin-top: 0.75rem; text-align: center; }
+  .lede {
+    margin-top: 1rem;
+    font-size: 1.1rem;
+    color: var(--color-ink-soft);
+    text-align: center;
+    max-width: 38rem;
+    margin-inline: auto;
+  }
+  .lede a { color: var(--color-green); font-weight: 600; }
+  .faqs { margin-top: 2.5rem; display: grid; gap: 0.9rem; }
+
+  details {
+    background: #fffdf8;
+    border: 1px solid color-mix(in srgb, var(--color-green) 14%, transparent);
+    border-radius: 1rem;
+    padding: 1.1rem 1.3rem;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+  details.is-open {
+    border-color: color-mix(in srgb, var(--color-gold) 55%, transparent);
+    box-shadow: 0 14px 34px -22px rgb(27 58 45 / 40%);
+  }
+  summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--color-green);
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after {
+    content: "›";
+    flex: none;
+    font-size: 1.4rem;
+    line-height: 1;
+    color: var(--color-gold);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  details.is-open summary::after { transform: rotate(90deg); }
+
+  /* animated body: JS drives the inline height, CSS eases it.
+     No base height:0 here, so closed details still reveal fully without JS. */
+  .faq-body {
+    overflow: hidden;
+    transition:
+      height 0.32s cubic-bezier(0.4, 0, 0.2, 1),
+      opacity 0.32s ease;
+  }
+  .faq-body p { margin-top: 0.7rem; color: var(--color-ink-soft); }
+
+  @media (prefers-reduced-motion: reduce) {
+    summary::after,
+    .faq-body { transition: none; }
+  }
+</style>

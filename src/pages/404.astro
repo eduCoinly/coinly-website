@@ -1,0 +1,24 @@
+---
+import Base from "../layouts/Base.astro";
+---
+
+<Base
+  title="Page not found | Coinly"
+  description="This page doesn't exist."
+  index={false}
+>
+  <section class="band">
+    <div class="wrap center">
+      <p class="eyebrow">404</p>
+      <h1>Off the lesson path.</h1>
+      <p class="sub">This page doesn't exist, but the way back does.</p>
+      <a class="btn btn-gold" href="/">Back to home</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .center { text-align: center; padding-block: 4rem; }
+  h1 { font-size: clamp(2.4rem, 6vw, 3.6rem); margin-top: 0.75rem; }
+  .sub { margin-block: 1rem 2rem; color: var(--color-ink-soft); }
+</style>
