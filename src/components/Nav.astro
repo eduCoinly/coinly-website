@@ -3,6 +3,7 @@ const links = [
   { href: "/features", label: "Features" },
   { href: "/about", label: "About" },
   { href: "/join", label: "Join the Team" },
+  { href: "/contact", label: "Contact" },
   { href: "/support", label: "Support" },
 ];
 // TODO(anu): swap in the real App Store URL once the listing is live.
@@ -80,7 +81,8 @@ const appStoreUrl =
   }
   .desktop-nav {
     display: none;
-    gap: 2rem;
+    /* five links now: tighten the gap on narrower desktops */
+    gap: clamp(1.1rem, 2.6vw, 2rem);
   }
   .desktop-nav a {
     text-decoration: none;
