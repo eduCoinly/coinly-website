@@ -1,0 +1,103 @@
+---
+import Base from "../layouts/Base.astro";
+
+const founders = [
+  {
+    name: "Anuraag Pillai",
+    role: "Co-founder",
+    photo: "/img/anuraag.jpg",
+    bio: [
+      "Anuraag co-founded Coinly in 2024 and built the app with Rajath, from the first line of code through its App Store launch.",
+      "He works with the intern team, presents at schools, and builds the partnerships that get Coinly into more classrooms.",
+    ],
+  },
+  {
+    name: "Rajath Shivakumar",
+    role: "Co-founder",
+    photo: "/img/rajath.jpg",
+    bio: [
+      "Rajath co-founded Coinly in 2024 and built the app alongside Anuraag, from the lessons and games to the stock market simulator.",
+      "He and Anuraag manage the intern team that now spans the country.",
+    ],
+  },
+];
+---
+
+<Base
+  title="Meet the Founders | Coinly"
+  description="Anuraag Pillai and Rajath Shivakumar started Coinly as students who wished school taught money."
+>
+  <section class="band">
+    <div class="wrap">
+      <div class="ledger reveal"><span>Founders</span></div>
+      <h1 class="reveal">Two students who wished school taught money.</h1>
+      <p class="lede reveal" style="--d: 120ms">
+        We built Coinly because we wanted the app we never had. It has since
+        grown into a team of hundreds, but it still runs on that idea.
+      </p>
+
+      <div class="people">
+        {
+          founders.map((f, i) => (
+            <article class="person card reveal" style={`--d: ${i * 120}ms`}>
+              <img class="portrait" src={f.photo} width="800" height="800" alt={`Portrait of ${f.name}`} />
+              <p class="eyebrow">{f.role}</p>
+              <h2>{f.name}</h2>
+              {f.bio.map((p) => <p class="bio">{p}</p>)}
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="band story on-green">
+    <div class="wrap narrow">
+      <div class="ledger reveal"><span>Where we are now</span></div>
+      <h2 class="reveal">10,000+ users. 450+ schools. 7+ countries.</h2>
+      <p class="reveal" style="--d: 100ms">
+        See how far Coinly has reached, who we work with, and where we are going next.
+      </p>
+      <div class="row reveal" style="--d: 160ms">
+        <a class="btn btn-gold" href="/impact">See our impact</a>
+        <a class="btn btn-ghost" href="/contact">Get in touch</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .narrow { max-width: 46rem; text-align: center; margin-inline: auto; }
+  h1 { font-size: clamp(2.6rem, 6vw, 4.2rem); margin-top: 0.75rem; max-width: 18ch; }
+  .lede { margin-top: 1.5rem; font-size: 1.2rem; color: var(--color-ink-soft); max-width: 40rem; }
+
+  .people { display: grid; gap: 1.5rem; margin-top: 3.5rem; }
+  @media (min-width: 800px) {
+    .people { grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+  }
+  .person { padding: 2.25rem; }
+  .portrait {
+    width: 11rem;
+    height: 11rem;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 0 0 4px var(--color-cream), 0 0 0 6px var(--color-gold);
+  }
+  .mono {
+    display: grid;
+    place-items: center;
+    background: var(--color-green);
+    color: var(--color-gold);
+    font-family: var(--font-display);
+    font-size: 2.8rem;
+    font-weight: 600;
+  }
+  .person h2 { font-size: 2rem; margin-top: 0.25rem; }
+  .bio { margin-top: 1rem; color: var(--color-ink-soft); }
+
+  .story { background: var(--color-green-deep); }
+  .story h2 { color: var(--color-cream); font-size: clamp(1.9rem, 4vw, 2.8rem); }
+  .story p { margin-top: 1rem; color: color-mix(in srgb, var(--color-cream) 80%, transparent); }
+  .row { display: flex; flex-wrap: wrap; gap: 0.9rem; justify-content: center; margin-top: 2rem; }
+</style>

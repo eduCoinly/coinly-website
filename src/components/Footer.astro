@@ -5,7 +5,7 @@ const year = new Date().getFullYear();
 <footer class="site-footer on-green">
   <div class="wrap grid">
     <div class="brand">
-      <p class="wordmark">Coinly</p>
+      <p class="wordmark"><img src="/img/logo.svg" width="32" height="32" alt="" />Coinly</p>
       <p class="tag">Real money skills for teens: lessons, games, and a live market simulator.</p>
       <div class="social">
         <a href="https://www.instagram.com/getcoinly_/" target="_blank" rel="noopener">Instagram @getcoinly_</a>
@@ -22,6 +22,8 @@ const year = new Date().getFullYear();
     <nav aria-label="Company">
       <p class="col-label">Company</p>
       <a href="/about">About</a>
+      <a href="/impact">Impact</a>
+      <a href="/founders">Founders</a>
       <a href="/join">Join the team</a>
       <a href="/contact">Contact us</a>
       <a href="/support">Support</a>
@@ -54,6 +56,9 @@ const year = new Date().getFullYear();
     border-bottom: 1px solid color-mix(in srgb, var(--color-cream) 14%, transparent);
   }
   .wordmark {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
     font-family: var(--font-display);
     font-weight: 700;
     font-size: 1.6rem;

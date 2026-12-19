@@ -1,0 +1,306 @@
+---
+import Base from "../layouts/Base.astro";
+
+// Single source of truth for the numbers on this page.
+const stats = [
+  { num: "10,000+", lbl: "users" },
+  { num: "450+", lbl: "schools" },
+  { num: "7+", lbl: "countries" },
+  { num: "500+", lbl: "interns, all 50 states and 5 countries" },
+  { num: "$9,500", lbl: "raised through grants, crowdfunding and sponsorships" },
+  { num: "39", lbl: "partnerships and 24 sponsors" },
+];
+
+const partners = [
+  { name: "Washington Federal Bank", kind: "Banking", logo: "" },
+  { name: "Crescent Cares Banking", kind: "Banking", logo: "" },
+  { name: "Farmers Insurance", kind: "Community workshops", logo: "/img/farmers.png" },
+];
+
+const classrooms = [
+  {
+    name: "BASIS Cedar Park",
+    logo: "/img/basis.png",
+    text: "Coinly is built into the curriculum, so students practice budgeting, saving and investing as part of class.",
+  },
+  {
+    name: "Stepping Stone School",
+    logo: "/img/stepping-stone.png",
+    text: "Our workshops and in-class lessons put Coinly in front of students who are learning money skills for the first time.",
+  },
+];
+---
+
+<Base
+  title="Our Impact | Coinly"
+  description="Coinly reaches 10,000+ users across 450+ schools in 7+ countries, built with researchers from Harvard, UT Austin and Dartmouth."
+>
+  <!-- ============ HERO ============ -->
+  <section class="band hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="ledger reveal"><span>Our impact</span></div>
+        <h1 class="reveal">Money skills, in classrooms everywhere.</h1>
+        <p class="lede reveal" style="--d: 120ms">
+          Coinly started as a student project. Today it is used by more than
+          10,000 people in over 450 schools, and it is built alongside the
+          researchers, educators and partners who know how teens actually learn.
+        </p>
+      </div>
+      <figure class="reach reveal" style="--d: 160ms">
+        <img
+          src="/img/reach-map.png"
+          width="1694"
+          height="892"
+          alt="World map with lines from Texas to the countries Coinly reaches, and an inset showing lines to all 50 US states"
+          decoding="async"
+        />
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============ STATS ============ -->
+  <section class="stats on-green">
+    <div class="wrap stats-grid">
+      {
+        stats.map((s, i) => (
+          <div class="stat reveal" style={`--d: ${i * 70}ms`}>
+            <p class="num">{s.num}</p>
+            <p class="lbl">{s.lbl}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- ============ SCIENCE ============ -->
+  <section class="band">
+    <div class="wrap split">
+      <div>
+        <div class="ledger reveal"><span>Built with experts</span></div>
+        <h2 class="reveal">Designed with psychologists, tested with researchers.</h2>
+      </div>
+      <div class="prose reveal" style="--d: 120ms">
+        <p>
+          We worked with psychologists from Harvard and UT Austin to shape both
+          the app and the curriculum, so lessons are short, motivating and
+          built around how teens build habits.
+        </p>
+        <p>
+          We also support a professor at Dartmouth with her research on youth
+          financial literacy, which keeps what we teach grounded in evidence
+          and not guesswork.
+        </p>
+        <img class="dlogo" src="/img/dartmouth.png" alt="Dartmouth" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CLASSROOMS ============ -->
+  <section class="band alt">
+    <div class="wrap">
+      <div class="ledger reveal"><span>In the classroom</span></div>
+      <h2 class="center reveal">Workshops and curriculum, in person.</h2>
+      <p class="center-lede reveal" style="--d: 90ms">
+        We present directly at schools and run financial literacy workshops
+        with our partners. Two schools have gone further and brought Coinly
+        into their curriculum.
+      </p>
+      <div class="cards">
+        {
+          classrooms.map((c, i) => (
+            <article class="card reveal" style={`--d: ${i * 100}ms`}>
+              <img class="clogo" src={c.logo} alt="" loading="lazy" />
+              <p class="eyebrow">Curriculum partner</p>
+              <h3>{c.name}</h3>
+              <p>{c.text}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PARTNERS ============ -->
+  <section class="band">
+    <div class="wrap">
+      <div class="ledger reveal"><span>Partners and funding</span></div>
+      <h2 class="center reveal">Backed by people who care about financial literacy.</h2>
+      <p class="center-lede reveal" style="--d: 90ms">
+        24 sponsors and 39 partnerships have helped us raise $9,500 through
+        grants, crowdfunding and sponsorships, all of it going toward keeping
+        Coinly free.
+      </p>
+      <div class="cards three">
+        {
+          partners.map((p, i) => (
+            <article class="card partner reveal" style={`--d: ${i * 100}ms`}>
+              {p.logo ? (
+                <img class="plogo" src={p.logo} alt={p.name} loading="lazy" />
+              ) : (
+                <h3>{p.name}</h3>
+              )}
+              <p class="eyebrow">{p.kind}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PRESS ============ -->
+  <section class="band press on-green">
+    <div class="wrap narrow">
+      <div class="ledger reveal"><span>In the news</span></div>
+      <div class="chip reveal"><img src="/img/kxan.png" alt="KXAN" /></div>
+      <p class="press-num reveal">50,000+</p>
+      <h2 class="reveal" style="--d: 100ms">views on our KXAN feature.</h2>
+      <p class="press-copy reveal" style="--d: 160ms">
+        We appeared live on KXAN's Studio 512 to talk about why teens need
+        money skills before they need them.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ TEAM ============ -->
+  <section class="band">
+    <div class="wrap split">
+      <div>
+        <div class="ledger reveal"><span>The team</span></div>
+        <h2 class="reveal">500+ interns in all 50 states and 5 countries.</h2>
+      </div>
+      <div class="prose reveal" style="--d: 120ms">
+        <p>
+          Coinly is run by students. Our interns handle outreach, design,
+          content and engineering, and each month they pitch new features
+          that can end up in the app.
+        </p>
+        <p>
+          <a class="link" href="/founders">Meet the founders</a> or
+          <a class="link" href="/join">join the team</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CTA ============ -->
+  <section class="cta on-green">
+    <div class="wrap narrow center">
+      <h2 class="reveal">Bring Coinly to your school.</h2>
+      <p class="reveal" style="--d: 100ms">
+        We run workshops and presentations for classrooms and communities.
+      </p>
+      <div class="cta-row reveal" style="--d: 160ms">
+        <a class="btn btn-gold" href="/contact">Get in touch</a>
+        <a class="btn btn-ghost" href="/founders">Meet the founders</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .narrow { max-width: 50rem; }
+  .center { text-align: center; margin-inline: auto; }
+  h1 { font-size: clamp(2.6rem, 6vw, 4.4rem); margin-top: 0.75rem; }
+  h2 { font-size: clamp(1.9rem, 4vw, 2.8rem); }
+  h3 { font-size: 1.5rem; }
+  .lede {
+    margin-top: 1.5rem;
+    font-size: 1.2rem;
+    color: var(--color-ink-soft);
+    max-width: 40rem;
+  }
+  .hero { padding-bottom: clamp(2.5rem, 5vw, 4rem); }
+  .hero-grid { display: grid; gap: 2.5rem; align-items: center; }
+  .hero-grid h1 { font-size: clamp(2.5rem, 5vw, 4rem); }
+  .reach { margin: 0; }
+  /* the map has a white background, so multiply lets the page's cream show through */
+  .reach img { display: block; width: 100%; height: auto; mix-blend-mode: multiply; }
+  @media (min-width: 960px) {
+    .hero-grid { grid-template-columns: 0.9fr 1.1fr; gap: 3rem; }
+  }
+
+  .stats { background: var(--color-green); color: var(--color-cream); }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2.5rem 1.5rem;
+    padding-block: 3.2rem;
+    text-align: center;
+  }
+  .num {
+    font-family: var(--font-caps);
+    font-size: clamp(2.6rem, 5vw, 3.8rem);
+    line-height: 1;
+    color: var(--color-gold);
+  }
+  .lbl {
+    margin: 0.5rem auto 0;
+    max-width: 18ch;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    color: color-mix(in srgb, var(--color-cream) 80%, transparent);
+  }
+  @media (min-width: 800px) {
+    .stats-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  .split { display: grid; gap: 2.5rem; align-items: start; }
+  @media (min-width: 800px) {
+    .split { grid-template-columns: 1fr 1fr; gap: 4rem; }
+  }
+  .prose { display: grid; gap: 1.25rem; color: var(--color-ink-soft); font-size: 1.08rem; }
+  .link {
+    color: var(--color-green);
+    font-weight: 600;
+    text-decoration-color: var(--color-gold);
+    text-underline-offset: 4px;
+  }
+
+  .alt { background: var(--color-cream-deep); }
+  .center-lede {
+    max-width: 40rem;
+    margin: 1rem auto 0;
+    text-align: center;
+    color: var(--color-ink-soft);
+  }
+  .cards {
+    display: grid;
+    gap: 1.25rem;
+    margin-top: 2.75rem;
+  }
+  @media (min-width: 760px) {
+    .cards { grid-template-columns: repeat(2, 1fr); }
+    .cards.three { grid-template-columns: repeat(3, 1fr); }
+  }
+  .card h3 { margin-top: 0.4rem; }
+  .card p:not(.eyebrow) { margin-top: 0.7rem; color: var(--color-ink-soft); }
+  .partner { text-align: center; padding-block: 2.2rem; display: grid; gap: 0.8rem; justify-items: center; align-content: center; min-height: 9.5rem; }
+  .partner h3 { font-size: 1.35rem; margin-top: 0; }
+  .partner .eyebrow { margin-top: 0.6rem; }
+
+  .clogo { height: 56px; width: auto; margin-bottom: 1rem; }
+  .plogo { height: 52px; width: auto; margin-inline: auto; }
+  .dlogo { height: 72px; width: auto; margin-top: 0.5rem; }
+  .chip { display: inline-flex; padding: 0.7rem 1.2rem; background: var(--color-cream); border-radius: 0.75rem; }
+  .chip img { height: 38px; width: auto; }
+  .press { background: var(--color-green); text-align: center; }
+  .press h2 { color: var(--color-cream); }
+  .press-num {
+    font-family: var(--font-caps);
+    font-size: clamp(4rem, 12vw, 7.5rem);
+    line-height: 1;
+    color: var(--color-gold);
+    margin-block: 0.5rem 0.25rem;
+  }
+  .press-copy {
+    margin: 1.25rem auto 0;
+    max-width: 34rem;
+    color: color-mix(in srgb, var(--color-cream) 80%, transparent);
+  }
+
+  .cta { background: var(--color-green-deep); padding-block: clamp(4rem, 8vw, 6rem); }
+  .cta h2 { color: var(--color-cream); }
+  .cta p { margin-top: 1rem; color: color-mix(in srgb, var(--color-cream) 78%, transparent); }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 0.9rem; justify-content: center; margin-top: 2rem; }
+</style>
